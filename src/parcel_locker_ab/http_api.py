@@ -16,6 +16,7 @@ from parcel_locker_ab.locker_layer_registry import (
     StaleVersionConflictError,
     TrafficBucket,
 )
+from parcel_locker_ab.exposure_reconciliation_ledger import YieldCredentialStatus
 from parcel_locker_ab.mutex_domain_guard import DomainTopologyCycleError
 from parcel_locker_ab.pickup_guardrail_eval import PickupMetricEvent
 from parcel_locker_ab.pipeline import LockerExperimentPipeline
@@ -29,9 +30,14 @@ ROUTE_CATALOG: tuple[dict[str, str], ...] = (
     {"method": "POST", "path": "/v1/assign", "summary": "Deterministic salted orthogonal bucket assignment"},
     {"method": "POST", "path": "/v1/srm/audit", "summary": "Run SRM chi-square audit for a layer"},
     {"method": "POST", "path": "/v1/guardrail/evaluate", "summary": "Run pickup timeout/complaint guardrail check"},
-    {"method": "POST", "path": "/v1/pipeline/evaluate", "summary": "Execute full M1..M7 adjudication and breaker"},
+    {"method": "POST", "path": "/v1/pipeline/evaluate", "summary": "Execute full M1..M8 adjudication and breaker"},
     {"method": "GET", "path": "/v1/decisions", "summary": "List persisted decision ledger records"},
     {"method": "POST", "path": "/v1/decisions/export", "summary": "Atomically export ledger snapshot JSON"},
+    {"method": "GET", "path": "/v1/exposure/receipts", "summary": "List version-pinned, deduplicated exposure receipts"},
+    {"method": "GET", "path": "/v1/exposure/yields", "summary": "List mutex-yield credentials (pending/confirmed)"},
+    {"method": "POST", "path": "/v1/exposure/yields/confirm", "summary": "Confirm a late-arriving mutex-yield credential"},
+    {"method": "POST", "path": "/v1/exposure/reconcile", "summary": "Reconcile cabinet totals and gate publishable SRM conclusions"},
+    {"method": "GET", "path": "/v1/exposure/audits", "summary": "List persisted exposure reconciliation audits"},
 )
 
 
@@ -128,6 +134,50 @@ class LockerApiRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if path == "/v1/exposure/receipts":
+            layer_id = query.get("layer_id", [None])[0]
+            if layer_id is None:
+                raise ValueError("'layer_id' query parameter is required")
+            version_raw = query.get("layer_version", [None])[0]
+            layer_version = None if version_raw is None else int(version_raw)
+            receipts = pipeline.exposure_ledger.list_receipts(layer_id, layer_version)
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "count": len(receipts),
+                    "receipts": [item.to_dict() for item in receipts],
+                },
+            )
+            return
+
+        if path == "/v1/exposure/yields":
+            layer_id = query.get("layer_id", [None])[0]
+            version_raw = query.get("layer_version", [None])[0]
+            status_raw = query.get("status", [None])[0]
+            layer_version = None if version_raw is None else int(version_raw)
+            status = None if status_raw is None else YieldCredentialStatus(str(status_raw))
+            credentials = pipeline.exposure_ledger.list_yield_credentials(
+                layer_id=layer_id,
+                layer_version=layer_version,
+                status=status,
+            )
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "count": len(credentials),
+                    "credentials": [item.to_dict() for item in credentials],
+                },
+            )
+            return
+
+        if path == "/v1/exposure/audits":
+            batch_id = query.get("batch_id", [None])[0]
+            self._send_json(
+                HTTPStatus.OK,
+                {"audits": pipeline.exposure_ledger.list_audits(batch_id=batch_id)},
+            )
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
 
     def do_POST(self) -> None:
@@ -159,6 +209,12 @@ class LockerApiRequestHandler(BaseHTTPRequestHandler):
                 return
             if path == "/v1/decisions/export":
                 self._handle_export(pipeline, body)
+                return
+            if path == "/v1/exposure/yields/confirm":
+                self._handle_yield_confirm(pipeline, body)
+                return
+            if path == "/v1/exposure/reconcile":
+                self._handle_exposure_reconcile(pipeline, body)
                 return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
         except StaleVersionConflictError as exc:
@@ -240,6 +296,32 @@ class LockerApiRequestHandler(BaseHTTPRequestHandler):
             limit=int(body.get("limit", 200)),
         )
         self._send_json(HTTPStatus.OK, envelope.to_dict())
+
+    def _handle_yield_confirm(self, pipeline: LockerExperimentPipeline, body: dict[str, Any]) -> None:
+        credential_id = str(body["credential_id"])
+        credential = pipeline.exposure_ledger.confirm_yield_credential(
+            credential_id=credential_id,
+            evidence=body.get("evidence"),
+        )
+        self._send_json(HTTPStatus.OK, {"credential": credential.to_dict()})
+
+    def _handle_exposure_reconcile(
+        self, pipeline: LockerExperimentPipeline, body: dict[str, Any]
+    ) -> None:
+        layer_ids = body.get("layer_ids")
+        all_layers = pipeline.registry.list_layers()
+        if layer_ids:
+            wanted = {str(item) for item in layer_ids}
+            selected = [item for item in all_layers if item.layer_id in wanted]
+        else:
+            selected = all_layers
+        expected = body.get("expected_total_by_layer") or {}
+        report = pipeline.exposure_ledger.run_reconciliation_audit(
+            batch_id=str(body.get("batch_id") or "ad_hoc_reconciliation"),
+            layers=selected,
+            expected_total_by_layer={str(k): int(v) for k, v in expected.items()},
+        )
+        self._send_json(HTTPStatus.OK, report.to_dict())
 
 
 def create_http_server(

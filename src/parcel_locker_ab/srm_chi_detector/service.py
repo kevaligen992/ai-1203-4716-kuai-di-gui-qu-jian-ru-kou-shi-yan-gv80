@@ -111,12 +111,30 @@ class SrmChiDetectorService:
         self,
         layer: ExperimentLayer,
         observed_counts: Mapping[str, int],
+        expected_ratio_override: Mapping[str, float] | None = None,
     ) -> SrmAuditResult:
-        """Compute Pearson chi-square, G-test, and safe zero-exposure semantics (TRAP-43)."""
+        """Compute Pearson chi-square, G-test, and safe zero-exposure semantics (TRAP-43).
+
+        ``expected_ratio_override`` lets callers (M8) re-base the expected mix
+        after confirmed mutex yields are removed from the randomized pool; the
+        override must cover every bucket variant and normalize to 1.0.
+        """
         buckets = layer.buckets
         logits = [bucket.prior_logit for bucket in buckets]
         prior_lse = stable_logsumexp(logits) if logits else 0.0
         prior_probs = stable_softmax(logits) if logits else []
+
+        if expected_ratio_override is not None:
+            missing = {bucket.variant_id for bucket in buckets} - set(expected_ratio_override)
+            if missing:
+                raise ValueError(
+                    f"expected_ratio_override missing variants: {sorted(missing)}"
+                )
+            override_sum = math.fsum(float(expected_ratio_override[bucket.variant_id]) for bucket in buckets)
+            if abs(override_sum - 1.0) > 1e-6:
+                raise ValueError(
+                    f"expected_ratio_override must sum to 1.0, got {override_sum:.6f}"
+                )
 
         if not buckets:
             return SrmAuditResult(
@@ -173,10 +191,16 @@ class SrmChiDetectorService:
             )
 
         ratio_sum = math.fsum(bucket.expected_ratio for bucket in buckets)
-        norm_ratios = [
-            (bucket.expected_ratio / ratio_sum) if ratio_sum > 0.0 else prior_probs[idx]
-            for idx, bucket in enumerate(buckets)
-        ]
+        if expected_ratio_override is not None:
+            norm_ratios = [
+                float(expected_ratio_override[bucket.variant_id]) / override_sum
+                for bucket in buckets
+            ]
+        else:
+            norm_ratios = [
+                (bucket.expected_ratio / ratio_sum) if ratio_sum > 0.0 else prior_probs[idx]
+                for idx, bucket in enumerate(buckets)
+            ]
 
         chi_sq = 0.0
         g_stat = 0.0

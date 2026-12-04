@@ -2,7 +2,7 @@
 
 - 领域分类：`AI/ML - 搜索与推荐`
 - 交互形态：`CLI/API`（纯后端标准库服务，无 Web 页面）
-- 架构拓扑：严格单向 DAG（`M1 -> M2 -> {M3, M4, M5} -> M6 -> M7`），跨模块仅引用公开门面（`__init__.py` / `contracts.py` / `service.py`），无循环依赖，无通用工具杂烩文件。
+- 架构拓扑：严格单向 DAG（`M1 -> M2 -> M3 -> M8 -> {M4, M5} -> M6 -> M7`），跨模块仅引用公开门面（`__init__.py` / `contracts.py` / `service.py`），无循环依赖，无通用工具杂烩文件。
 
 ## 功能模块
 
@@ -14,6 +14,7 @@
 | M4 | `srm_chi_detector` | 样本比例失配 SRM 卡方/G-test 检测、稳定 LogSumExp/Softmax 与零曝光安全语义 | `src/parcel_locker_ab/srm_chi_detector/contracts.py` `src/parcel_locker_ab/srm_chi_detector/service.py` | `tests/test_srm_chi_detector.py` |
 | M5 | `pickup_guardrail_eval` | 超时/客诉护栏评估、严格历史窗防未来穿越、温度缩放置信度校准与 OOD 拒识 | `src/parcel_locker_ab/pickup_guardrail_eval/contracts.py` `src/parcel_locker_ab/pickup_guardrail_eval/service.py` | `tests/test_pickup_guardrail_eval.py` |
 | M6 | `breaker_rollback_ctl` | 护栏越界/SRM 失配/互斥串流自动熔断回切基线并带版本乐观锁递进 | `src/parcel_locker_ab/breaker_rollback_ctl/contracts.py` `src/parcel_locker_ab/breaker_rollback_ctl/service.py` | `tests/test_breaker_rollback_ctl.py` |
+| M8 | `exposure_reconciliation_ledger` | 版本绑定的曝光幂等收据、迟到互斥让路凭据（PENDING/CONFIRMED）、柜机总数对账与 SRM 可发布结论门控 | `src/parcel_locker_ab/exposure_reconciliation_ledger/contracts.py` `src/parcel_locker_ab/exposure_reconciliation_ledger/service.py` | `tests/test_exposure_reconciliation_ledger.py` |
 | M7 | `experiment_decision_log` | 绑定实验分层版本与熔断状态的 SQLite WAL 裁决账本与原子 JSON 快照导出 | `src/parcel_locker_ab/experiment_decision_log/contracts.py` `src/parcel_locker_ab/experiment_decision_log/service.py` | `tests/test_experiment_decision_log.py` |
 
 ## 深度陷阱登记（TRAP）
@@ -28,3 +29,6 @@
 | TRAP-11 | 快递柜上报混用 UTC `Z` 与东八区 `+08:00` 偏移导致同一时刻落入不同时间桶 | `normalize_utc_datetime` 与 `compute_utc_time_bucket` 统一转换至 UTC 后生成小时/日桶键并参与 SHA-256 哈希 | `src/parcel_locker_ab/ortho_hash_splitter/service.py:27` | `tests/test_ortho_hash_splitter.py::TestOrthoHashSplitter::test_trap11_mixed_timezone_normalizes_to_same_utc_bucket` |
 | TRAP-23 | 实验生效时段与分桶边界两端闭区间引起相邻时段/桶重复计入或边界漏算 | 生效时间窗 `[effective_start_utc, effective_end_utc)` 与流量槽 `[bucket_start, bucket_end)` 均严格采用半开区间语义 | `src/parcel_locker_ab/locker_layer_registry/service.py:68` | `tests/test_locker_layer_registry.py::TestLockerLayerRegistry::test_trap23_half_open_window_and_bucket_boundaries` |
 | TRAP-26 | 并发运维改配或迟到的熔断回写以旧版本号覆盖最新生效实验层配置 | SQLite `UPDATE ... WHERE layer_id = ? AND version = ?` 乐观锁保护，版本不匹配即拒写并返回冲突详情 | `src/parcel_locker_ab/locker_layer_registry/service.py:224` `src/parcel_locker_ab/breaker_rollback_ctl/service.py:85` | `tests/test_locker_layer_registry.py::TestLockerLayerRegistry::test_trap26_optimistic_lock_rejects_stale_update` `tests/test_breaker_rollback_ctl.py::TestBreakerRollbackCtl::test_trap26_stale_breaker_writeback_rejected` |
+| TRAP-61 | 互斥让路到基线后柜机实曝总数对得上，但让路凭据晚到；照普通基线比例计算会把让路造成的基线占比升高误报为 SRM 失配 | 让路先登记 `PENDING` 凭据；凭据未齐时只发布「总数已对账」并暂缓 SRM（`PENDING_YIELD_DEFER`），临时朴素 SRM 仅作排查证据；凭据确认后扣除让路、仅对随机化池跑调整后 SRM 再发布 | `src/parcel_locker_ab/exposure_reconciliation_ledger/service.py:280` | `tests/test_exposure_reconciliation_ledger.py::TestExposureReconciliationLedger::test_trap61_pending_yield_withholds_srm_but_balances_cabinet_totals` `tests/test_exposure_reconciliation_ledger.py::TestExposureReconciliationLedger::test_trap61_late_credential_confirmation_releases_adjusted_srm` |
+| TRAP-62 | 互斥配置并发换版时，单次曝光混用新旧两套分桶/盐值规则，污染跨代际 SRM 统计 | 幂等键与让路凭据均绑定 `layer_version + config_digest`；换版后同请求落入新代际独立行，对账按代际分组，收据永不跨版本 | `src/parcel_locker_ab/exposure_reconciliation_ledger/service.py:38` `src/parcel_locker_ab/exposure_reconciliation_ledger/service.py:118` | `tests/test_exposure_reconciliation_ledger.py::TestExposureReconciliationLedger::test_trap62_concurrent_config_swap_never_mixes_rule_generations` |
+| TRAP-63 | 分流成功但回执丢失，客户端重试同一请求导致重复记曝光，虚增样本量并扭曲 SRM | 曝光收据以 `sha256(request_id|layer_id|layer_version|config_digest)` 为主键幂等落库，重试返回既有行（`inserted=False`）且计数不增加 | `src/parcel_locker_ab/exposure_reconciliation_ledger/service.py:118` | `tests/test_exposure_reconciliation_ledger.py::TestExposureReconciliationLedger::test_trap63_retried_request_with_lost_receipt_is_not_double_counted` |

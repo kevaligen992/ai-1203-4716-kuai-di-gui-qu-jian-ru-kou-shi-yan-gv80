@@ -1,0 +1,160 @@
+{
+  "batch_id": "batch_online_mutex_20261203",
+  "cutoff_timestamp": "2026-12-03T00:00:00Z",
+  "granularity": "day",
+  "target_layer_ids": [
+    "layer_qr_shortcut",
+    "layer_face_wakeup"
+  ],
+  "requests": [
+    {
+      "request_id": "req_online_000",
+      "recipient_id": "rcpt_online_000",
+      "locker_cabinet_id": "CAB-OL-00",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_001",
+      "recipient_id": "rcpt_online_001",
+      "locker_cabinet_id": "CAB-OL-01",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_002",
+      "recipient_id": "rcpt_online_002",
+      "locker_cabinet_id": "CAB-OL-02",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_003",
+      "recipient_id": "rcpt_online_003",
+      "locker_cabinet_id": "CAB-OL-03",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_004",
+      "recipient_id": "rcpt_online_004",
+      "locker_cabinet_id": "CAB-OL-04",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_005",
+      "recipient_id": "rcpt_online_005",
+      "locker_cabinet_id": "CAB-OL-05",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_006",
+      "recipient_id": "rcpt_online_006",
+      "locker_cabinet_id": "CAB-OL-00",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_007",
+      "recipient_id": "rcpt_online_007",
+      "locker_cabinet_id": "CAB-OL-01",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_008",
+      "recipient_id": "rcpt_online_008",
+      "locker_cabinet_id": "CAB-OL-02",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_009",
+      "recipient_id": "rcpt_online_009",
+      "locker_cabinet_id": "CAB-OL-03",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_010",
+      "recipient_id": "rcpt_online_010",
+      "locker_cabinet_id": "CAB-OL-04",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_011",
+      "recipient_id": "rcpt_online_011",
+      "locker_cabinet_id": "CAB-OL-05",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_012",
+      "recipient_id": "rcpt_online_012",
+      "locker_cabinet_id": "CAB-OL-00",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_013",
+      "recipient_id": "rcpt_online_013",
+      "locker_cabinet_id": "CAB-OL-01",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_014",
+      "recipient_id": "rcpt_online_014",
+      "locker_cabinet_id": "CAB-OL-02",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_015",
+      "recipient_id": "rcpt_online_015",
+      "locker_cabinet_id": "CAB-OL-03",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_016",
+      "recipient_id": "rcpt_online_016",
+      "locker_cabinet_id": "CAB-OL-04",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_017",
+      "recipient_id": "rcpt_online_017",
+      "locker_cabinet_id": "CAB-OL-05",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_019",
+      "recipient_id": "rcpt_online_019",
+      "locker_cabinet_id": "CAB-OL-01",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_024",
+      "recipient_id": "rcpt_online_024",
+      "locker_cabinet_id": "CAB-OL-00",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    },
+    {
+      "request_id": "req_online_004",
+      "recipient_id": "rcpt_online_004",
+      "locker_cabinet_id": "CAB-OL-04",
+      "station_code": "STN_CENTER_01",
+      "event_timestamp": "2026-12-03T03:00:00Z"
+    }
+  ],
+  "pickup_events": [],
+  "notes": "首屏扫码/刷脸同域互斥在线分流；含4个让路冲突、1个丢回执同请求重试、让路凭据初始全部PENDING"
+}

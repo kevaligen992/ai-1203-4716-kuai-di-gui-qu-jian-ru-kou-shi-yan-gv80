@@ -18,6 +18,10 @@ from parcel_locker_ab.experiment_decision_log.contracts import (
     DecisionRecord,
     DecisionVerdict,
 )
+from parcel_locker_ab.exposure_reconciliation_ledger.contracts import (
+    LayerExposureReconciliation,
+    ReconciliationVerdict,
+)
 from parcel_locker_ab.locker_layer_registry.contracts import (
     ExperimentLayer,
     format_utc_timestamp,
@@ -73,8 +77,9 @@ class ExperimentDecisionLogService:
         srm_result: SrmAuditResult,
         guardrail_report: GuardrailEvalReport,
         breaker_result: BreakerRollbackResult,
+        reconciliation: LayerExposureReconciliation | None = None,
     ) -> DecisionVerdict:
-        """Map breaker, SRM, and guardrail states into an unambiguous verdict."""
+        """Map breaker, SRM, guardrail, and M8 reconciliation states into a verdict."""
         if breaker_result.action == BreakerAction.REJECTED_STALE_VERSION:
             return DecisionVerdict.CONFLICT_RETRY_REQUIRED
         if breaker_result.action in {
@@ -82,6 +87,14 @@ class ExperimentDecisionLogService:
             BreakerAction.ALREADY_ROLLED_BACK,
         }:
             return DecisionVerdict.HOLD_AND_ROLLBACK
+        if reconciliation is not None and reconciliation.verdict in {
+            ReconciliationVerdict.PENDING_YIELD_DEFER,
+            ReconciliationVerdict.TOTAL_MISMATCH_DEFER,
+            ReconciliationVerdict.EMPTY_LEDGER_DEFER,
+        }:
+            # Evidence is incomplete (late yield credential / missing receipts):
+            # no SRM claim is publishable yet, so the duty officer gets a defer.
+            return DecisionVerdict.DEFER_PENDING_EVIDENCE
         if srm_result.status in {SrmStatus.EMPTY_EXPOSURE, SrmStatus.INSUFFICIENT_SAMPLE}:
             return DecisionVerdict.DEFER_INSUFFICIENT_DATA
         if guardrail_report.status == GuardrailStatus.EMPTY_WINDOW:
@@ -97,9 +110,15 @@ class ExperimentDecisionLogService:
         mutex_report: MutexAuditReport,
         breaker_result: BreakerRollbackResult,
         decision_id: str | None = None,
+        reconciliation: LayerExposureReconciliation | None = None,
     ) -> DecisionRecord:
         """Persist a decision bound to layer version, config digest, and breaker outcome."""
-        verdict = self.derive_verdict(srm_result, guardrail_report, breaker_result)
+        verdict = self.derive_verdict(
+            srm_result=srm_result,
+            guardrail_report=guardrail_report,
+            breaker_result=breaker_result,
+            reconciliation=reconciliation,
+        )
         created_utc = format_utc_timestamp(datetime.now(timezone.utc))
         assigned_id = decision_id or f"dec_{uuid.uuid4().hex[:12]}"
 
@@ -118,6 +137,8 @@ class ExperimentDecisionLogService:
             "mutex_conflicts_for_layer": [item.to_dict() for item in layer_conflicts],
             "breaker": breaker_result.to_dict(),
         }
+        if reconciliation is not None:
+            evidence["exposure_reconciliation"] = reconciliation.to_dict()
         record = DecisionRecord(
             decision_id=assigned_id,
             batch_id=batch_id,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 import uuid
@@ -16,12 +17,25 @@ from parcel_locker_ab.experiment_decision_log import (
     DecisionRecord,
     ExperimentDecisionLogService,
 )
+from parcel_locker_ab.exposure_reconciliation_ledger import (
+    ExposureReconciliationLedgerService,
+    ExposureReconciliationReport,
+    ReconciliationVerdict,
+)
+from parcel_locker_ab.exposure_reconciliation_ledger.contracts import (
+    REASON_FALLBACK_CONTROL,
+    REASON_HASH_BUCKET,
+    REASON_MUTEX_YIELD_CONTROL,
+    REASON_ROLLED_BACK_CONTROL,
+)
 from parcel_locker_ab.locker_layer_registry import (
     ExperimentLayer,
     LockerLayerRegistryService,
 )
+from parcel_locker_ab.locker_layer_registry.contracts import format_utc_timestamp
 from parcel_locker_ab.mutex_domain_guard import MutexDomainGuardService
 from parcel_locker_ab.ortho_hash_splitter import (
+    AssignmentReason,
     AssignmentRequest,
     OrthoHashSplitterService,
     TimeBucketGranularity,
@@ -36,9 +50,18 @@ from parcel_locker_ab.srm_chi_detector import SrmChiDetectorService, SrmThreshol
 from parcel_locker_ab.storage import SqliteWalStore, read_json_file
 
 
+_SPLIT_REASON_TO_LEDGER = {
+    AssignmentReason.HASH_BUCKET_MATCH: REASON_HASH_BUCKET,
+    AssignmentReason.ROLLED_BACK_CONTROL: REASON_ROLLED_BACK_CONTROL,
+    AssignmentReason.OUT_OF_ACTIVE_WINDOW: REASON_FALLBACK_CONTROL,
+    AssignmentReason.LAYER_INACTIVE_CONTROL: REASON_FALLBACK_CONTROL,
+    AssignmentReason.UNCOVERED_SLOT_CONTROL: REASON_FALLBACK_CONTROL,
+}
+
+
 @dataclass(frozen=True)
 class BatchAdjudicationOutput:
-    """Aggregated result of executing M1..M7 over a pickup experiment batch."""
+    """Aggregated result of executing M1..M8 over a pickup experiment batch."""
 
     batch_id: str
     cutoff_utc: str
@@ -47,6 +70,7 @@ class BatchAdjudicationOutput:
     mutex_cache_key: str
     decisions: tuple[DecisionRecord, ...]
     export_envelope: DecisionExportEnvelope | None = None
+    exposure_report: ExposureReconciliationReport | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -57,6 +81,9 @@ class BatchAdjudicationOutput:
             "mutex_cache_key": self.mutex_cache_key,
             "decisions": [item.to_dict() for item in self.decisions],
             "export_envelope": None if self.export_envelope is None else self.export_envelope.to_dict(),
+            "exposure_reconciliation": (
+                None if self.exposure_report is None else self.exposure_report.to_dict()
+            ),
         }
 
 
@@ -83,6 +110,10 @@ class LockerExperimentPipeline:
             policy=BreakerPolicy.from_dict(thresholds_cfg.get("breaker", {})),
         )
         self.decision_log = ExperimentDecisionLogService(self.store)
+        self.exposure_ledger = ExposureReconciliationLedgerService(
+            store=self.store,
+            srm_detector=self.srm_detector,
+        )
 
     def bootstrap_defaults(self) -> dict[str, int]:
         """Load default domains and experiment layers from configs/layers_policy.json."""
@@ -123,6 +154,85 @@ class LockerExperimentPipeline:
         plans = [self.splitter.assign_orthogonal_layers(req, scoped_layers) for req in requests]
         mutex_report = self.mutex_guard.audit_split_plans(plans, domains, scoped_layers)
 
+        # ---- M8: book exactly-once exposure receipts and mutex-yield credentials.
+        layer_by_id = {item.layer_id: item for item in scoped_layers}
+        resolved_by_request = {
+            item.unit_key: item for item in mutex_report.resolved_exposures
+        }
+        # A unit may appear on several retried requests; credentials key on
+        # (layer, version, request_id), so index conflicts by (request, layer).
+        suppressed_pairs: set[tuple[str, str]] = set()
+        for conflict in mutex_report.conflicts:
+            for suppressed_id in conflict.suppressed_layer_ids:
+                suppressed_pairs.add((conflict.unit_key, suppressed_id))
+
+        receipt_inserted = 0
+        receipt_duplicate = 0
+        credential_registered = 0
+        request_count_by_layer: dict[str, set[str]] = {}
+        for plan in plans:
+            resolved = resolved_by_request.get(plan.unit_key)
+            effective_variants = (
+                resolved.effective_variants if resolved is not None
+                else {item.layer_id: item.variant_id for item in plan.assignments}
+            )
+            for assignment in plan.assignments:
+                layer = layer_by_id[assignment.layer_id]
+                effective_variant = effective_variants.get(assignment.layer_id, assignment.variant_id)
+                is_suppressed = (plan.unit_key, assignment.layer_id) in suppressed_pairs
+                if is_suppressed:
+                    exposure_reason = REASON_MUTEX_YIELD_CONTROL
+                else:
+                    exposure_reason = _SPLIT_REASON_TO_LEDGER.get(
+                        assignment.reason, REASON_FALLBACK_CONTROL
+                    )
+                _, inserted = self.exposure_ledger.record_exposure_receipt(
+                    request_id=plan.request_id,
+                    unit_key=plan.unit_key,
+                    layer=layer,
+                    assigned_variant_id=assignment.variant_id,
+                    effective_variant_id=effective_variant,
+                    is_control=(effective_variant == layer.control_variant_id),
+                    exposure_reason=exposure_reason,
+                    utc_time_bucket=plan.utc_time_bucket,
+                )
+                receipt_inserted += 1 if inserted else 0
+                receipt_duplicate += 0 if inserted else 1
+                request_count_by_layer.setdefault(layer.layer_id, set()).add(plan.request_id)
+
+                if is_suppressed:
+                    conflict_record = next(
+                        item
+                        for item in mutex_report.conflicts
+                        if item.unit_key == plan.unit_key
+                        and assignment.layer_id in item.suppressed_layer_ids
+                    )
+                    _, cred_inserted = self.exposure_ledger.register_yield_credential(
+                        unit_key=plan.unit_key,
+                        domain_id=assignment.domain_id,
+                        request_id=plan.request_id,
+                        retained_layer_id=conflict_record.retained_layer_id,
+                        yielded_layer=layer,
+                        yielded_to_variant=effective_variant,
+                        evidence={"conflict_reason": conflict_record.reason},
+                    )
+                    credential_registered += 1 if cred_inserted else 0
+
+        # Late-arriving evidence may confirm previously PENDING credentials.
+        credential_confirmations = payload.get("yield_credential_confirmations", ()) or ()
+        credential_confirmed = 0
+        for confirmation in credential_confirmations:
+            target_id = str(confirmation["credential_id"])
+            existing = self.exposure_ledger.get_yield_credential(target_id)
+            if existing is None:
+                raise KeyError(f"Yield credential not found: {target_id}")
+            updated = self.exposure_ledger.confirm_yield_credential(
+                credential_id=target_id,
+                evidence=confirmation.get("evidence"),
+            )
+            if updated.confirmed_at_utc and existing.confirmed_at_utc is None:
+                credential_confirmed += 1
+
         raw_history_events: list[dict[str, Any]] = []
         if history_payload is not None:
             raw_history_events.extend(history_payload.get("history_events", ()))
@@ -135,6 +245,7 @@ class LockerExperimentPipeline:
         stale_versions = payload.get("expected_version_overrides", {})
 
         decisions: list[DecisionRecord] = []
+        reconciliations = []
         for layer in scoped_layers:
             layer_assignments = [
                 assignment
@@ -142,16 +253,32 @@ class LockerExperimentPipeline:
                 for assignment in plan.assignments
                 if assignment.layer_id == layer.layer_id
             ]
+            expected_total = len(request_count_by_layer.get(layer.layer_id, set()))
+            reconciliation = self.exposure_ledger.reconcile_layer(
+                layer=layer,
+                expected_total_exposures=expected_total,
+            )
+            reconciliations.append(reconciliation)
+
             if layer.layer_id in observed_override:
                 srm_result = self.srm_detector.audit_counts(
                     layer=layer,
                     observed_counts=observed_override[layer.layer_id],
                 )
-            else:
-                srm_result = self.srm_detector.audit_assignments(
-                    layer=layer,
-                    assignments=layer_assignments,
+            elif reconciliation.verdict == ReconciliationVerdict.HEALTHY_PUBLISHABLE:
+                # Use the adjusted, receipt-based audit (randomized pool only);
+                # duplicate/lost receipts can never inflate these counts.
+                srm_result = (
+                    reconciliation.adjusted_srm
+                    or self.srm_detector.audit_assignments(
+                        layer=layer,
+                        assignments=layer_assignments,
+                    )
                 )
+            else:
+                # Evidence incomplete: keep provisional naive math for the
+                # ledger but do not let it trip the breaker or publish SRM.
+                srm_result = reconciliation.provisional_naive_srm
 
             guardrail_report = self.guardrail_eval.evaluate_layer_guardrail(
                 layer=layer,
@@ -160,10 +287,14 @@ class LockerExperimentPipeline:
                 cutoff_timestamp=cutoff_timestamp,
             )
             expected_ver = stale_versions.get(layer.layer_id, layer.version)
+            breaker_srm = srm_result if reconciliation.verdict in {
+                ReconciliationVerdict.HEALTHY_PUBLISHABLE,
+                ReconciliationVerdict.SRM_MISMATCH_PUBLISHABLE,
+            } else None
             breaker_result = self.breaker.evaluate_and_apply(
                 layer=layer,
                 expected_version=int(expected_ver),
-                srm_result=srm_result,
+                srm_result=breaker_srm,
                 guardrail_report=guardrail_report,
                 mutex_report=mutex_report,
                 raise_on_stale=False,
@@ -176,8 +307,22 @@ class LockerExperimentPipeline:
                 guardrail_report=guardrail_report,
                 mutex_report=mutex_report,
                 breaker_result=breaker_result,
+                reconciliation=reconciliation,
             )
             decisions.append(decision)
+
+        exposure_report = ExposureReconciliationReport(
+            audit_id=f"audit_batch_{uuid.uuid4().hex[:12]}",
+            batch_id=batch_id,
+            created_at_utc=format_utc_timestamp(datetime.now(timezone.utc)),
+            layers=tuple(reconciliations),
+            receipt_inserted_count=receipt_inserted,
+            receipt_duplicate_count=receipt_duplicate,
+            credential_registered_count=credential_registered,
+            credential_confirmed_count=credential_confirmed,
+        ) if reconciliations else None
+        if exposure_report is not None:
+            self.exposure_ledger.persist_audit_report(exposure_report)
 
         envelope: DecisionExportEnvelope | None = None
         if export_path is not None:
@@ -194,6 +339,7 @@ class LockerExperimentPipeline:
             mutex_cache_key=mutex_report.cache_state.cache_key,
             decisions=tuple(decisions),
             export_envelope=envelope,
+            exposure_report=exposure_report,
         )
 
     def run_batch_file(
