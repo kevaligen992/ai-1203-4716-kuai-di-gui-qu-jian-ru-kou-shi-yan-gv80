@@ -1,0 +1,43 @@
+{
+  "valid_domains": [
+    {
+      "domain_id": "dom_pickup_entry",
+      "domain_name": "快递柜取件首屏入口互斥域",
+      "allocation_mode": "mutex",
+      "parent_domain_id": null,
+      "layer_ids": [
+        "layer_qr_shortcut",
+        "layer_face_wakeup"
+      ]
+    },
+    {
+      "domain_id": "dom_notify_banner",
+      "domain_name": "取件提醒正交共享域",
+      "allocation_mode": "shared_orthogonal",
+      "parent_domain_id": "dom_pickup_entry",
+      "layer_ids": [
+        "layer_overdue_nudge"
+      ]
+    }
+  ],
+  "cyclic_domains": [
+    {
+      "domain_id": "dom_alpha",
+      "domain_name": "环依赖测试域A",
+      "allocation_mode": "mutex",
+      "parent_domain_id": "dom_beta",
+      "layer_ids": [
+        "layer_a"
+      ]
+    },
+    {
+      "domain_id": "dom_beta",
+      "domain_name": "环依赖测试域B",
+      "allocation_mode": "mutex",
+      "parent_domain_id": "dom_alpha",
+      "layer_ids": [
+        "layer_b"
+      ]
+    }
+  ]
+}

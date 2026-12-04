@@ -1,0 +1,1273 @@
+{
+  "batch_id": "batch_normal_20261203",
+  "cutoff_timestamp": "2026-12-03T00:00:00Z",
+  "granularity": "day",
+  "target_layer_ids": [
+    "layer_qr_shortcut",
+    "layer_overdue_nudge"
+  ],
+  "requests": [
+    {
+      "request_id": "req_norm_000",
+      "recipient_id": "rcpt_hz_1000",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:00:00Z"
+    },
+    {
+      "request_id": "req_norm_001",
+      "recipient_id": "rcpt_hz_1001",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:01:00+08:00"
+    },
+    {
+      "request_id": "req_norm_002",
+      "recipient_id": "rcpt_hz_1002",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:02:00Z"
+    },
+    {
+      "request_id": "req_norm_003",
+      "recipient_id": "rcpt_hz_1003",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:03:00+08:00"
+    },
+    {
+      "request_id": "req_norm_004",
+      "recipient_id": "rcpt_hz_1004",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:04:00Z"
+    },
+    {
+      "request_id": "req_norm_005",
+      "recipient_id": "rcpt_hz_1005",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:05:00+08:00"
+    },
+    {
+      "request_id": "req_norm_006",
+      "recipient_id": "rcpt_hz_1006",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:06:00Z"
+    },
+    {
+      "request_id": "req_norm_007",
+      "recipient_id": "rcpt_hz_1007",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:07:00+08:00"
+    },
+    {
+      "request_id": "req_norm_008",
+      "recipient_id": "rcpt_hz_1008",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:08:00Z"
+    },
+    {
+      "request_id": "req_norm_009",
+      "recipient_id": "rcpt_hz_1009",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:09:00+08:00"
+    },
+    {
+      "request_id": "req_norm_010",
+      "recipient_id": "rcpt_hz_1010",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:10:00Z"
+    },
+    {
+      "request_id": "req_norm_011",
+      "recipient_id": "rcpt_hz_1011",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:11:00+08:00"
+    },
+    {
+      "request_id": "req_norm_012",
+      "recipient_id": "rcpt_hz_1012",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:12:00Z"
+    },
+    {
+      "request_id": "req_norm_013",
+      "recipient_id": "rcpt_hz_1013",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:13:00+08:00"
+    },
+    {
+      "request_id": "req_norm_014",
+      "recipient_id": "rcpt_hz_1014",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:14:00Z"
+    },
+    {
+      "request_id": "req_norm_015",
+      "recipient_id": "rcpt_hz_1015",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:15:00+08:00"
+    },
+    {
+      "request_id": "req_norm_016",
+      "recipient_id": "rcpt_hz_1016",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:16:00Z"
+    },
+    {
+      "request_id": "req_norm_017",
+      "recipient_id": "rcpt_hz_1017",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:17:00+08:00"
+    },
+    {
+      "request_id": "req_norm_018",
+      "recipient_id": "rcpt_hz_1018",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:18:00Z"
+    },
+    {
+      "request_id": "req_norm_019",
+      "recipient_id": "rcpt_hz_1019",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:19:00+08:00"
+    },
+    {
+      "request_id": "req_norm_020",
+      "recipient_id": "rcpt_hz_1020",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:20:00Z"
+    },
+    {
+      "request_id": "req_norm_021",
+      "recipient_id": "rcpt_hz_1021",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:21:00+08:00"
+    },
+    {
+      "request_id": "req_norm_022",
+      "recipient_id": "rcpt_hz_1022",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:22:00Z"
+    },
+    {
+      "request_id": "req_norm_023",
+      "recipient_id": "rcpt_hz_1023",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:23:00+08:00"
+    },
+    {
+      "request_id": "req_norm_024",
+      "recipient_id": "rcpt_hz_1024",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:24:00Z"
+    },
+    {
+      "request_id": "req_norm_025",
+      "recipient_id": "rcpt_hz_1025",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:25:00+08:00"
+    },
+    {
+      "request_id": "req_norm_026",
+      "recipient_id": "rcpt_hz_1026",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:26:00Z"
+    },
+    {
+      "request_id": "req_norm_027",
+      "recipient_id": "rcpt_hz_1027",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:27:00+08:00"
+    },
+    {
+      "request_id": "req_norm_028",
+      "recipient_id": "rcpt_hz_1028",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:28:00Z"
+    },
+    {
+      "request_id": "req_norm_029",
+      "recipient_id": "rcpt_hz_1029",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:29:00+08:00"
+    },
+    {
+      "request_id": "req_norm_030",
+      "recipient_id": "rcpt_hz_1030",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:30:00Z"
+    },
+    {
+      "request_id": "req_norm_031",
+      "recipient_id": "rcpt_hz_1031",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:31:00+08:00"
+    },
+    {
+      "request_id": "req_norm_032",
+      "recipient_id": "rcpt_hz_1032",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:32:00Z"
+    },
+    {
+      "request_id": "req_norm_033",
+      "recipient_id": "rcpt_hz_1033",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:33:00+08:00"
+    },
+    {
+      "request_id": "req_norm_034",
+      "recipient_id": "rcpt_hz_1034",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:34:00Z"
+    },
+    {
+      "request_id": "req_norm_035",
+      "recipient_id": "rcpt_hz_1035",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:35:00+08:00"
+    },
+    {
+      "request_id": "req_norm_036",
+      "recipient_id": "rcpt_hz_1036",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:36:00Z"
+    },
+    {
+      "request_id": "req_norm_037",
+      "recipient_id": "rcpt_hz_1037",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:37:00+08:00"
+    },
+    {
+      "request_id": "req_norm_038",
+      "recipient_id": "rcpt_hz_1038",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:38:00Z"
+    },
+    {
+      "request_id": "req_norm_039",
+      "recipient_id": "rcpt_hz_1039",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:39:00+08:00"
+    },
+    {
+      "request_id": "req_norm_040",
+      "recipient_id": "rcpt_hz_1040",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:40:00Z"
+    },
+    {
+      "request_id": "req_norm_041",
+      "recipient_id": "rcpt_hz_1041",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:41:00+08:00"
+    },
+    {
+      "request_id": "req_norm_042",
+      "recipient_id": "rcpt_hz_1042",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:42:00Z"
+    },
+    {
+      "request_id": "req_norm_043",
+      "recipient_id": "rcpt_hz_1043",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:43:00+08:00"
+    },
+    {
+      "request_id": "req_norm_044",
+      "recipient_id": "rcpt_hz_1044",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:44:00Z"
+    },
+    {
+      "request_id": "req_norm_045",
+      "recipient_id": "rcpt_hz_1045",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:45:00+08:00"
+    },
+    {
+      "request_id": "req_norm_046",
+      "recipient_id": "rcpt_hz_1046",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:46:00Z"
+    },
+    {
+      "request_id": "req_norm_047",
+      "recipient_id": "rcpt_hz_1047",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:47:00+08:00"
+    },
+    {
+      "request_id": "req_norm_048",
+      "recipient_id": "rcpt_hz_1048",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:48:00Z"
+    },
+    {
+      "request_id": "req_norm_049",
+      "recipient_id": "rcpt_hz_1049",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:49:00+08:00"
+    },
+    {
+      "request_id": "req_norm_050",
+      "recipient_id": "rcpt_hz_1050",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:50:00Z"
+    },
+    {
+      "request_id": "req_norm_051",
+      "recipient_id": "rcpt_hz_1051",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:51:00+08:00"
+    },
+    {
+      "request_id": "req_norm_052",
+      "recipient_id": "rcpt_hz_1052",
+      "locker_cabinet_id": "CAB-HZ-05",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:52:00Z"
+    },
+    {
+      "request_id": "req_norm_053",
+      "recipient_id": "rcpt_hz_1053",
+      "locker_cabinet_id": "CAB-HZ-06",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:53:00+08:00"
+    },
+    {
+      "request_id": "req_norm_054",
+      "recipient_id": "rcpt_hz_1054",
+      "locker_cabinet_id": "CAB-HZ-07",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T01:54:00Z"
+    },
+    {
+      "request_id": "req_norm_055",
+      "recipient_id": "rcpt_hz_1055",
+      "locker_cabinet_id": "CAB-HZ-08",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T09:55:00+08:00"
+    },
+    {
+      "request_id": "req_norm_056",
+      "recipient_id": "rcpt_hz_1056",
+      "locker_cabinet_id": "CAB-HZ-01",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T01:56:00Z"
+    },
+    {
+      "request_id": "req_norm_057",
+      "recipient_id": "rcpt_hz_1057",
+      "locker_cabinet_id": "CAB-HZ-02",
+      "station_code": "STN_WEST_01",
+      "event_timestamp": "2026-12-03T09:57:00+08:00"
+    },
+    {
+      "request_id": "req_norm_058",
+      "recipient_id": "rcpt_hz_1058",
+      "locker_cabinet_id": "CAB-HZ-03",
+      "station_code": "STN_WEST_02",
+      "event_timestamp": "2026-12-03T01:58:00Z"
+    },
+    {
+      "request_id": "req_norm_059",
+      "recipient_id": "rcpt_hz_1059",
+      "locker_cabinet_id": "CAB-HZ-04",
+      "station_code": "STN_WEST_03",
+      "event_timestamp": "2026-12-03T09:59:00+08:00"
+    }
+  ],
+  "pickup_events": [
+    {
+      "event_id": "ev_qr_norm_000",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:00:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 1,
+      "risk_logit": 1.6,
+      "is_timeout": true,
+      "is_complaint": true
+    },
+    {
+      "event_id": "ev_qr_norm_001",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:01:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_002",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:02:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_003",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:03:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_004",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:04:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_005",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:05:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_006",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:06:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_007",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:07:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_008",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:08:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_009",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:09:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_010",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:10:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 1,
+      "risk_logit": 1.6,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_011",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:11:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_012",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:12:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_013",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:13:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_014",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:14:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_015",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:15:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_016",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:16:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_017",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:17:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_018",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:18:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_019",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T04:19:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_020",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:20:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 1,
+      "risk_logit": 1.6,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_021",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:21:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_022",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:22:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_023",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:23:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_024",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:24:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_025",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:25:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_026",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:26:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_027",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:27:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_028",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:28:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_029",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:29:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_030",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:30:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 1,
+      "risk_logit": 1.6,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_031",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:31:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_032",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:32:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_033",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:33:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_034",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:34:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_035",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:35:00Z",
+      "dwell_hours": 6.2,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_036",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:36:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.3,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_037",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:37:00Z",
+      "dwell_hours": 7.8,
+      "parcel_weight_kg": 1.55,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_038",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:38:00Z",
+      "dwell_hours": 8.6,
+      "parcel_weight_kg": 1.8,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_norm_039",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T04:39:00Z",
+      "dwell_hours": 9.4,
+      "parcel_weight_kg": 2.05,
+      "retry_attempts": 0,
+      "risk_logit": -2.1,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_000",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:00:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_001",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:01:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_002",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:02:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 1,
+      "risk_logit": 1.4,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_003",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:03:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_004",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:04:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_005",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:05:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_006",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:06:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_007",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:07:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_008",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:08:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_009",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:09:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_010",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:10:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_011",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T12:11:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_012",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:12:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_013",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:13:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_014",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:14:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_015",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:15:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_016",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:16:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_017",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:17:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_018",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:18:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 1,
+      "risk_logit": 1.4,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_019",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:19:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_020",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:20:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_021",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:21:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_022",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:22:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_023",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:23:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_024",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:24:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_025",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:25:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_026",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:26:00+08:00",
+      "dwell_hours": 7.2,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_027",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:27:00+08:00",
+      "dwell_hours": 7.9,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_028",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:28:00+08:00",
+      "dwell_hours": 5.8,
+      "parcel_weight_kg": 1.7,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_norm_029",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T12:29:00+08:00",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 2.0,
+      "retry_attempts": 0,
+      "risk_logit": -2.3,
+      "is_timeout": false,
+      "is_complaint": false
+    }
+  ]
+}

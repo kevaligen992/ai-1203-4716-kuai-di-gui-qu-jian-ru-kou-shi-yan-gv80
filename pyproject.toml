@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "parcel_locker_ab"
+
+[project]
+name = "parcel-locker-ab"
+version = "1.0.0"
+description = "Express parcel locker pickup-entry orthogonal A/B traffic splitting, SRM auditing, guardrail evaluation, and automatic breaker rollback backend."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+parcel-locker-ab = "parcel_locker_ab.cli:main"

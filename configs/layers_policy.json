@@ -1,0 +1,110 @@
+{
+  "schema_version": "2026.12",
+  "bucket_modulus": 10000,
+  "hash_algorithm": "sha256",
+  "default_control_variant": "control_code_entry",
+  "domains": [
+    {
+      "domain_id": "dom_pickup_entry",
+      "domain_name": "快递柜取件首屏入口互斥域",
+      "allocation_mode": "mutex",
+      "parent_domain_id": null,
+      "layer_ids": [
+        "layer_qr_shortcut",
+        "layer_face_wakeup"
+      ]
+    },
+    {
+      "domain_id": "dom_notify_banner",
+      "domain_name": "取件提醒与滞留催取正交共享域",
+      "allocation_mode": "shared_orthogonal",
+      "parent_domain_id": "dom_pickup_entry",
+      "layer_ids": [
+        "layer_overdue_nudge"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "layer_qr_shortcut",
+      "domain_id": "dom_pickup_entry",
+      "layer_name": "扫码一键开柜入口实验层",
+      "hash_salt": "salt_qr_shortcut_v3",
+      "effective_start_utc": "2026-12-01T00:00:00Z",
+      "effective_end_utc": "2026-12-31T00:00:00Z",
+      "status": "ACTIVE",
+      "version": 1,
+      "control_variant_id": "control_code_entry",
+      "buckets": [
+        {
+          "variant_id": "control_code_entry",
+          "bucket_start": 0,
+          "bucket_end": 5000,
+          "expected_ratio": 0.5,
+          "prior_logit": 0.0
+        },
+        {
+          "variant_id": "treat_scan_one_tap",
+          "bucket_start": 5000,
+          "bucket_end": 10000,
+          "expected_ratio": 0.5,
+          "prior_logit": 0.0
+        }
+      ]
+    },
+    {
+      "layer_id": "layer_face_wakeup",
+      "domain_id": "dom_pickup_entry",
+      "layer_name": "刷脸唤醒格口排序实验层",
+      "hash_salt": "salt_face_wakeup_v2",
+      "effective_start_utc": "2026-12-01T00:00:00Z",
+      "effective_end_utc": "2026-12-31T00:00:00Z",
+      "status": "ACTIVE",
+      "version": 1,
+      "control_variant_id": "control_standard_grid",
+      "buckets": [
+        {
+          "variant_id": "control_standard_grid",
+          "bucket_start": 0,
+          "bucket_end": 5000,
+          "expected_ratio": 0.5,
+          "prior_logit": 0.0
+        },
+        {
+          "variant_id": "treat_face_fast_grid",
+          "bucket_start": 5000,
+          "bucket_end": 10000,
+          "expected_ratio": 0.5,
+          "prior_logit": 0.0
+        }
+      ]
+    },
+    {
+      "layer_id": "layer_overdue_nudge",
+      "domain_id": "dom_notify_banner",
+      "layer_name": "滞留包裹分级提醒正交层",
+      "hash_salt": "salt_overdue_nudge_v5",
+      "effective_start_utc": "2026-12-01T00:00:00Z",
+      "effective_end_utc": "2026-12-31T00:00:00Z",
+      "status": "ACTIVE",
+      "version": 1,
+      "control_variant_id": "control_sms_24h",
+      "buckets": [
+        {
+          "variant_id": "control_sms_24h",
+          "bucket_start": 0,
+          "bucket_end": 4000,
+          "expected_ratio": 0.4,
+          "prior_logit": -0.202732554
+        },
+        {
+          "variant_id": "treat_app_push_12h",
+          "bucket_start": 4000,
+          "bucket_end": 10000,
+          "expected_ratio": 0.6,
+          "prior_logit": 0.202732554
+        }
+      ]
+    }
+  ]
+}

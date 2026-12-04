@@ -1,0 +1,1143 @@
+{
+  "batch_id": "batch_dirty_20261203",
+  "cutoff_timestamp": "2026-12-03T00:00:00Z",
+  "granularity": "day",
+  "target_layer_ids": [
+    "layer_qr_shortcut",
+    "layer_face_wakeup",
+    "layer_overdue_nudge"
+  ],
+  "requests": [
+    {
+      "request_id": "req_dirty_000",
+      "recipient_id": "rcpt_sh_2000",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:00:00Z"
+    },
+    {
+      "request_id": "req_dirty_001",
+      "recipient_id": "rcpt_sh_2001",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:01:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_002",
+      "recipient_id": "rcpt_sh_2002",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:02:00Z"
+    },
+    {
+      "request_id": "req_dirty_003",
+      "recipient_id": "rcpt_sh_2003",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:03:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_004",
+      "recipient_id": "rcpt_sh_2004",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:04:00Z"
+    },
+    {
+      "request_id": "req_dirty_005",
+      "recipient_id": "rcpt_sh_2005",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:05:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_006",
+      "recipient_id": "rcpt_sh_2006",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:06:00Z"
+    },
+    {
+      "request_id": "req_dirty_007",
+      "recipient_id": "rcpt_sh_2007",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:07:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_008",
+      "recipient_id": "rcpt_sh_2008",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:08:00Z"
+    },
+    {
+      "request_id": "req_dirty_009",
+      "recipient_id": "rcpt_sh_2009",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:09:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_010",
+      "recipient_id": "rcpt_sh_2010",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:10:00Z"
+    },
+    {
+      "request_id": "req_dirty_011",
+      "recipient_id": "rcpt_sh_2011",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:11:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_012",
+      "recipient_id": "rcpt_sh_2012",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:12:00Z"
+    },
+    {
+      "request_id": "req_dirty_013",
+      "recipient_id": "rcpt_sh_2013",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:13:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_014",
+      "recipient_id": "rcpt_sh_2014",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:14:00Z"
+    },
+    {
+      "request_id": "req_dirty_015",
+      "recipient_id": "rcpt_sh_2015",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:15:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_016",
+      "recipient_id": "rcpt_sh_2016",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:16:00Z"
+    },
+    {
+      "request_id": "req_dirty_017",
+      "recipient_id": "rcpt_sh_2017",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:17:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_018",
+      "recipient_id": "rcpt_sh_2018",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:18:00Z"
+    },
+    {
+      "request_id": "req_dirty_019",
+      "recipient_id": "rcpt_sh_2019",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:19:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_020",
+      "recipient_id": "rcpt_sh_2020",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:20:00Z"
+    },
+    {
+      "request_id": "req_dirty_021",
+      "recipient_id": "rcpt_sh_2021",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:21:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_022",
+      "recipient_id": "rcpt_sh_2022",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:22:00Z"
+    },
+    {
+      "request_id": "req_dirty_023",
+      "recipient_id": "rcpt_sh_2023",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:23:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_024",
+      "recipient_id": "rcpt_sh_2024",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:24:00Z"
+    },
+    {
+      "request_id": "req_dirty_025",
+      "recipient_id": "rcpt_sh_2025",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:25:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_026",
+      "recipient_id": "rcpt_sh_2026",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:26:00Z"
+    },
+    {
+      "request_id": "req_dirty_027",
+      "recipient_id": "rcpt_sh_2027",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:27:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_028",
+      "recipient_id": "rcpt_sh_2028",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:28:00Z"
+    },
+    {
+      "request_id": "req_dirty_029",
+      "recipient_id": "rcpt_sh_2029",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:29:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_030",
+      "recipient_id": "rcpt_sh_2030",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:30:00Z"
+    },
+    {
+      "request_id": "req_dirty_031",
+      "recipient_id": "rcpt_sh_2031",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:31:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_032",
+      "recipient_id": "rcpt_sh_2032",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:32:00Z"
+    },
+    {
+      "request_id": "req_dirty_033",
+      "recipient_id": "rcpt_sh_2033",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:33:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_034",
+      "recipient_id": "rcpt_sh_2034",
+      "locker_cabinet_id": "CAB-SH-05",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:34:00Z"
+    },
+    {
+      "request_id": "req_dirty_035",
+      "recipient_id": "rcpt_sh_2035",
+      "locker_cabinet_id": "CAB-SH-06",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:35:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_036",
+      "recipient_id": "rcpt_sh_2036",
+      "locker_cabinet_id": "CAB-SH-01",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:36:00Z"
+    },
+    {
+      "request_id": "req_dirty_037",
+      "recipient_id": "rcpt_sh_2037",
+      "locker_cabinet_id": "CAB-SH-02",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:37:00+08:00"
+    },
+    {
+      "request_id": "req_dirty_038",
+      "recipient_id": "rcpt_sh_2038",
+      "locker_cabinet_id": "CAB-SH-03",
+      "station_code": "STN_EAST_01",
+      "event_timestamp": "2026-12-03T02:38:00Z"
+    },
+    {
+      "request_id": "req_dirty_039",
+      "recipient_id": "rcpt_sh_2039",
+      "locker_cabinet_id": "CAB-SH-04",
+      "station_code": "STN_EAST_02",
+      "event_timestamp": "2026-12-03T10:39:00+08:00"
+    }
+  ],
+  "pickup_events": [
+    {
+      "event_id": "ev_qr_dirty_000",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:00:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_001",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:01:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_002",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:02:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_003",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:03:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_004",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:04:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_005",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:05:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_006",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:06:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_007",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:07:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_008",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:08:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_009",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:09:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_010",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:10:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_011",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:11:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_012",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:12:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_013",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:13:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_014",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "control_code_entry",
+      "event_timestamp": "2026-12-03T05:14:00Z",
+      "dwell_hours": 7.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 1,
+      "risk_logit": -2.0,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_015",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:15:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": true
+    },
+    {
+      "event_id": "ev_qr_dirty_016",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:16:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_017",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:17:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_018",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:18:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_019",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:19:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_020",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:20:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": true
+    },
+    {
+      "event_id": "ev_qr_dirty_021",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:21:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_022",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:22:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_023",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:23:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_024",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:24:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_025",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:25:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": true
+    },
+    {
+      "event_id": "ev_qr_dirty_026",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:26:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_027",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:27:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_028",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:28:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": true,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_qr_dirty_029",
+      "layer_id": "layer_qr_shortcut",
+      "variant_id": "treat_scan_one_tap",
+      "event_timestamp": "2026-12-03T05:29:00Z",
+      "dwell_hours": 11.5,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 2,
+      "risk_logit": 2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_000",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:00:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_001",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:01:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_002",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:02:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_003",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:03:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_004",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:04:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_005",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:05:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_006",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:06:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_007",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:07:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_008",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:08:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_009",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "control_standard_grid",
+      "event_timestamp": "2026-12-03T06:09:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_010",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:10:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_011",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:11:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_012",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:12:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_013",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:13:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_014",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:14:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_015",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:15:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_016",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:16:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_017",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:17:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_018",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:18:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_face_dirty_019",
+      "layer_id": "layer_face_wakeup",
+      "variant_id": "treat_face_fast_grid",
+      "event_timestamp": "2026-12-03T06:19:00Z",
+      "dwell_hours": 6.5,
+      "parcel_weight_kg": 1.4,
+      "retry_attempts": 0,
+      "risk_logit": -2.4,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_000",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:00:00+08:00",
+      "dwell_hours": 140.0,
+      "parcel_weight_kg": 28.0,
+      "retry_attempts": 12,
+      "risk_logit": 9.8,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_001",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:01:00+08:00",
+      "dwell_hours": 140.0,
+      "parcel_weight_kg": 28.0,
+      "retry_attempts": 12,
+      "risk_logit": 9.8,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_002",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:02:00+08:00",
+      "dwell_hours": 140.0,
+      "parcel_weight_kg": 28.0,
+      "retry_attempts": 12,
+      "risk_logit": 9.8,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_003",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:03:00+08:00",
+      "dwell_hours": 140.0,
+      "parcel_weight_kg": 28.0,
+      "retry_attempts": 12,
+      "risk_logit": 9.8,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_004",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:04:00+08:00",
+      "dwell_hours": 140.0,
+      "parcel_weight_kg": 28.0,
+      "retry_attempts": 12,
+      "risk_logit": 9.8,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_005",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:05:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_006",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:06:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_007",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:07:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_008",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:08:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_009",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:09:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_010",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:10:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_011",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:11:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_012",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:12:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_013",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:13:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_014",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:14:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_015",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:15:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_016",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:16:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_017",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:17:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_018",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "control_sms_24h",
+      "event_timestamp": "2026-12-03T14:18:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    },
+    {
+      "event_id": "ev_nudge_dirty_019",
+      "layer_id": "layer_overdue_nudge",
+      "variant_id": "treat_app_push_12h",
+      "event_timestamp": "2026-12-03T14:19:00+08:00",
+      "dwell_hours": 6.0,
+      "parcel_weight_kg": 1.5,
+      "retry_attempts": 0,
+      "risk_logit": -2.2,
+      "is_timeout": false,
+      "is_complaint": false
+    }
+  ],
+  "observed_exposure_overrides": {
+    "layer_qr_shortcut": {
+      "control_code_entry": 12,
+      "treat_scan_one_tap": 88
+    }
+  },
+  "expected_version_overrides": {
+    "layer_face_wakeup": 0
+  }
+}

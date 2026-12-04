@@ -1,0 +1,28 @@
+{
+  "schema_version": "2026.12",
+  "srm": {
+    "alpha": 0.001,
+    "min_total_exposures": 20,
+    "severe_chi_square": 10.8276,
+    "warning_chi_square": 6.6349,
+    "max_ratio_drift_abs": 0.08
+  },
+  "guardrail": {
+    "max_timeout_rate_lift": 0.03,
+    "max_timeout_rate_abs": 0.14,
+    "max_complaint_rate_lift": 0.015,
+    "max_complaint_rate_abs": 0.06,
+    "ece_bins": 10,
+    "ood_zscore_limit": 4.2,
+    "ood_energy_threshold": -0.18,
+    "max_ood_share": 0.12,
+    "min_calibrated_confidence": 0.55
+  },
+  "breaker": {
+    "auto_rollback_on_srm_severe": true,
+    "auto_rollback_on_guardrail_breach": true,
+    "auto_rollback_on_mutex_conflict": true,
+    "cooldown_minutes": 30,
+    "ledger_export_format": "json"
+  }
+}

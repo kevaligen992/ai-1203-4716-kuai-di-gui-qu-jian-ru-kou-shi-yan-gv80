@@ -1,0 +1,18 @@
+services:
+  parcel-locker-ab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18335:8000"
+    environment:
+      LOCKER_AB_HOST: "0.0.0.0"
+      LOCKER_AB_PORT: "8000"
+      LOCKER_AB_DATA_DIR: "/app/data"
+      LOCKER_AB_CONFIG_DIR: "/app/configs"
+    volumes:
+      - locker_ab_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  locker_ab_data:
